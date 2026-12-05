@@ -2,7 +2,7 @@
 
 I built a VPC from scratch with a public subnet, a private subnet, and three EC2 instances. I wanted to SSH into the private instance from my MacBook without giving it a public IP, while still letting it make outbound internet requests.
 
-![AWS VPC showing SSH through the bastion, separate access to the public EC2, and outbound internet routing through the NAT Gateway](docs/images/aws-vpc-architecture.png)
+![AWS VPC showing SSH through the bastion, separate access to the public EC2, and outbound internet routing through the NAT Gateway](aws-vpc-photos/docs/images/aws-vpc-architecture.png)
 
 ## What I built
 
@@ -14,9 +14,9 @@ I put the public EC2 and the bastion in `as1-public-sub`, then launched the priv
 | `as1-bastion` | `as1-bastion-sg` | SSH from my public IP |
 | `as1-private-ec2` | `as1-private-sg` | SSH from the bastion only |
 
-![EC2 console listing the public instance, private instance, and bastion](docs/images/ec2-instances.png)
+![EC2 console listing the public instance, private instance, and bastion](aws-vpc-photos/docs/images/ec2-instances.png)
 
-![EC2 console listing the security groups and showing the bastion security group details](docs/images/security-groups.png)
+![EC2 console listing the security groups and showing the bastion security group details](aws-vpc-photos/docs/images/security-groups.png)
 
 I attached `as1-igw` to the VPC and put `as1-nat` in the public subnet with an Elastic IP. Each subnet had a different default route.
 
@@ -35,7 +35,7 @@ I had added the Internet Gateway route to `as1-public-route`, but I’d forgotte
 
 I associated `as1-public-route` with `as1-public-sub`. That made the subnet use the route I’d already created.
 
-![Public subnet details showing the association with as1-public-route](docs/images/public-subnet-route-association.png)
+![Public subnet details showing the association with as1-public-route](aws-vpc-photos/docs/images/public-subnet-route-association.png)
 
 ### An outbound rule blocked an SSH test
 
@@ -47,4 +47,4 @@ For that test, I allowed all outbound traffic on the public instance and retried
 
 From my MacBook, I connected to the bastion using SSH agent forwarding. Once I was on the bastion, I opened a second SSH session to the private EC2 using its private IP. The terminal capture shows both logins.
 
-![Terminal capture showing an SSH login to the bastion followed by a login to the private EC2](docs/images/bastion-ssh-verification.png)
+![Terminal capture showing an SSH login to the bastion followed by a login to the private EC2](aws-vpc-photos/docs/images/bastion-ssh-verification.png)
