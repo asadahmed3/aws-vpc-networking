@@ -2,6 +2,8 @@
 
 I built a VPC from scratch with a public subnet, a private subnet, and three EC2 instances. I wanted to SSH into the private instance from my MacBook without giving it a public IP, while still letting it make outbound internet requests.
 
+## Architecture
+
 ![AWS VPC showing SSH through the bastion, separate access to the public EC2, and outbound internet routing through the NAT Gateway](aws-vpc-photos/docs/images/aws-vpc-architecture.png)
 
 ## What I built
